@@ -1,0 +1,25 @@
+name: Submit GRK to IndexNow
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify the published key and submit the book and PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          site='https://thefiveinitiates.github.io'
+          key='8a1f3ed845014b2bac15e24213fac726'
+          test "$(curl -fsS --max-time 20 "$site/$key.txt")" = "$key"
+          curl -fsSI "$site/" >/dev/null
+          curl -fsSI "$site/GRK%20-%20The%20Seven%20Cosmic%20Circuits.pdf" >/dev/null
+          code=$(curl -sS --max-time 45 -o response.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data '{"host":"thefiveinitiates.github.io","key":"8a1f3ed845014b2bac15e24213fac726","keyLocation":"https://thefiveinitiates.github.io/8a1f3ed845014b2bac15e24213fac726.txt","urlList":["https://thefiveinitiates.github.io/","https://thefiveinitiates.github.io/GRK%20-%20The%20Seven%20Cosmic%20Circuits.pdf"]}' \
+            https://api.indexnow.org/indexnow)
+          echo "IndexNow HTTP $code" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat response.txt
+          [[ "$code" = 200 || "$code" = 202 ]]
