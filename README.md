@@ -10,6 +10,8 @@ The book follows the alchemical motto *VITRIOL* through seven circuits. It opens
 
 ## Read the book
 
+[GRK: The Seven Cosmic Circuits — full text in English](https://thefiveinitiates.github.io/read.html) · [Contents](https://thefiveinitiates.github.io/read.html#contents) · [Official website](https://thefiveinitiates.github.io/)
+
 [Read online at the Internet Archive](https://archive.org/details/grk-the-seven-cosmic-circuits) · [English PDF · 96 illustrated pages](./GRK%20-%20The%20Seven%20Cosmic%20Circuits.pdf) · [Open Library edition](https://openlibrary.org/books/OL64106787M)
 
 ## The cover
